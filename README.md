@@ -177,6 +177,10 @@ Read any skill before you install it, including these.
 
 Got a better mode or a sharper rule? Open an issue or a pull request.
 
+## Licence
+
+[MIT](LICENSE). Use it, change it and share it, as long as you keep the copyright notice.
+
 ---
 
 Unofficial project. Not affiliated with or endorsed by Anthropic.
