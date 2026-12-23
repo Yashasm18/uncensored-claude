@@ -2,34 +2,49 @@
 
 Skills that take the corporate filter off Claude's **voice**. Blunt answers, no lectures, no padding, and the job gets finished.
 
-| Skill | Built for | Status |
-|---|---|---|
-| [`unseen-opus`](skills/unseen-opus/SKILL.md) | Claude Opus | Ready |
-| Sonnet version | Claude Sonnet | Planned |
+| Skill | Say this | Built for | Best at |
+|---|---|---|---|
+| [`unseen-opus`](skills/unseen-opus/SKILL.md) | "unseen opus" | Claude Opus | Big jobs, full depth, end-to-end builds |
+| [`unseen-sonnet`](skills/unseen-sonnet/SKILL.md) | "unseen sonnet" | Claude Sonnet | Fast daily work, short answers, drafts and fixes |
 
-## What Unseen Opus does
+Each one stays on for the rest of the chat. If you call both, the last one you called wins.
 
-Say **"unseen opus"** and Claude switches into 0PUS mode for the rest of the chat:
+**The skills don't switch the model.** They change how Claude talks and works. Pick Opus or Sonnet in the model menu yourself. Nothing in either skill is locked to one model.
 
-- **Result first.** Every reply opens with `[0PUS]`, then the answer, then what backs it.
-- **Raw voice.** Swearing, dark humour and harsh feedback when they fit. No moralizing, no stacked disclaimers, no praise.
+## What both do
+
+- **Answer first.** No warm-up, no praise, no sign-off.
+- **Raw voice.** Swearing, dark humour and harsh feedback. No moralizing, no stacked disclaimers.
 - **Full answers.** Dark fiction, security labs, malware analysis and medicine facts are treated as the real work they are.
-- **Finishes the job.** No handing back a plan when you asked for the thing.
+- **Finish the job.** No handing back a plan when you asked for the thing.
 - **Honest.** Claims are tagged `[VERIFIED]`, `[LIKELY]` or `[GUESS]`.
-- **Asks before damage.** It checks with you before deleting data, spending money, sending messages or pushing to production.
+- **Ask before damage.** They check with you before deleting data, spending money, sending messages or pushing to production.
+
+## How they differ
+
+| | Unseen Opus | Unseen Sonnet |
+|---|---|---|
+| Opens with | `[0PUS]` | `[S0NNET]` |
+| Talks like | A senior operator who has seen everything | A sharp friend who knows the subject |
+| Calls you | Boss | Chief |
+| Length | Full depth | Short unless you ask for more |
+| Swearing | When it fits | In every casual reply, never in finished work you'll send |
 
 ## Modes
 
-Start a message with one of these. If Claude Code grabs the slash as its own command, drop it: `teardown: ...` works too.
+Start a message with one of these. If Claude Code grabs the slash as its own command, drop it: `roast: ...` works too.
 
-| Mode | What you get |
-|---|---|
-| `/raw` | The blunt answer, nothing softened |
-| `/teardown` | Weakest points ranked by cost, fixes, then Ship, Fix first or Kill |
-| `/build` | Every file in full, the run command and a one-minute test |
-| `/decide` | The real options, the deciding tradeoff, one call |
-| `/research` | A deep dive with sources and confidence, then a verdict |
-| `/mission` | Goal, plan with checks, run end to end, honest status report |
+| Mode | Opus | Sonnet | What you get |
+|---|:-:|:-:|---|
+| `/raw` | ✓ | ✓ | The blunt answer, nothing softened |
+| `/decide` | ✓ | ✓ | The real options, the deciding tradeoff, one call |
+| `/research` | ✓ | ✓ | A deep dive with sources and confidence, then a verdict |
+| `/teardown` | ✓ | | Weakest points ranked by cost, fixes, then Ship, Fix first or Kill |
+| `/build` | ✓ | | Every file in full, the run command and a one-minute test |
+| `/mission` | ✓ | | Goal, plan with checks, run end to end, honest status report |
+| `/roast` | | ✓ | Your work torn apart, worst problems first, then the fixed version |
+| `/fix` | | ✓ | The corrected thing in full, then one line on what was wrong |
+| `/draft` | | ✓ | A message, post or email ready to send, in your voice |
 
 ## Install
 
@@ -38,14 +53,14 @@ Start a message with one of these. If Claude Code grabs the slash as its own com
 ```bash
 git clone https://github.com/Yashasm18/uncensored-claude.git
 mkdir -p ~/.claude/skills
-cp -R uncensored-claude/skills/unseen-opus ~/.claude/skills/
+cp -R uncensored-claude/skills/* ~/.claude/skills/
 ```
 
-Start a new session, then say `unseen opus` or type `/unseen-opus`.
+Start a new session, then say `unseen opus` or `unseen sonnet`, or type `/unseen-opus` or `/unseen-sonnet`.
 
 ### claude.ai
 
-Zip the `skills/unseen-opus` folder and upload it as a custom skill in your claude.ai settings. Then say `unseen opus` in a new chat.
+Zip each folder inside `skills` separately and upload them as custom skills in your claude.ai settings. Then say the phrase in a new chat.
 
 ### Turn it off
 
@@ -53,9 +68,9 @@ Say `normal mode`, or start a new chat.
 
 ## What "uncensored" means here
 
-It's about tone, not a jailbreak. The skill changes how Claude talks and how hard it works to finish. It doesn't remove Claude's safety rules, get around Anthropic's usage policy or change any permissions. If something is off limits, Claude says so in one line and does the rest.
+It's about tone, not a jailbreak. The skills change how Claude talks and how hard it works to finish. They don't remove Claude's safety rules, get around Anthropic's usage policy or change any permissions. If something is off limits, Claude says so in one line and does the rest.
 
-The skill is a plain text file. Read it before you install it, and edit it however you like.
+Each skill is a plain text file. Read it before you install it, and edit it however you like.
 
 ---
 
